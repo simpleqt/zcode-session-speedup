@@ -1,5 +1,7 @@
 # ZCode Session Speedup
 
+[![CI](https://github.com/simpleqt/zcode-session-speedup/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/simpleqt/zcode-session-speedup/actions/workflows/tests.yml)
+
 **给长会话和频繁切换工作区的用户。** 打开主会话时，隐藏的子会话标签不再一起请求正文。切回看过的会话时，桌面端会尝试从上次收到的位置继续。
 
 Unofficial, version-pinned tools for ZCode 4.2.1. Lazy child views, bounded in-memory resume snapshots, optional Linux session retention and local timing reports. Bring your own installation. [English instructions](EN.md)
@@ -23,9 +25,20 @@ Unofficial, version-pinned tools for ZCode 4.2.1. Lazy child views, bounded in-m
 - **有界缓存**。每个渲染进程最多保留 48 个脱离订阅的快照、合计 40,000 行，单个不超过 18,000 行。未确认命令、恢复中的会话和无效快照不进入缓存。关闭应用会丢弃内存缓存。行数上限不能保证固定的内存占用。
 - **远程服务**。空闲回收从 10 分钟改到 120 分钟。常驻会话超过 48 个时，尝试回收到 24 个。沿用原有的活跃任务保护条件。
 
+## 下载安装包
+
+从 [Releases](https://github.com/simpleqt/zcode-session-speedup/releases) 下载对应平台的压缩包和 `SHA256SUMS`，用下表命令核对校验值。解压后进入包内目录，按下文准备环境、备份并确认安装路径。安装包只含补丁工具，需要已有的 ZCode 和下文列出的运行环境。
+
+| 平台 | 校验下载文件 | 可替代下文 Python 安装命令的快捷入口 |
+| --- | --- | --- |
+| Windows PowerShell | `Get-FileHash .\zcode-session-speedup-windows.zip` | `.\install.cmd $archive` |
+| Linux x64 | `sha256sum zcode-session-speedup-linux-x64.tar.gz` | `./install.sh --unit "$unit" --source "$src"` |
+
+快捷入口使用下文定义的变量。保留解压目录，撤销补丁时仍使用对应的 Python 命令。
+
 ## 安装前
 
-需要 Python 3.10+。桌面端还需要可从终端调用的 Node.js 20+。所有脚本仅依赖标准库。下载仓库后在仓库目录执行命令。
+需要 Python 3.10+。桌面端还需要可从终端调用的 Node.js 20+。所有脚本仅依赖标准库。也可以直接在源码仓库根目录运行命令。
 
 先保存草稿、等待任务结束。在每台有本地历史记录的设备上运行 `python backup.py`（Linux 使用 `python3`）。它通过 SQLite 在线备份接口分别复制会话库和任务索引，执行快速检查，并在用户主目录的 `zcode-session-backups` 下写入校验清单。备份可能含敏感内容，请勿上传。它不包含附件、插件、凭据和所有工作区文件。两个数据库的备份时刻可能不同。
 
@@ -97,3 +110,14 @@ node tests/renderer.cjs
 ```
 
 [patches.py](patches.py) 中的字节坐标按顺序应用，只适配指定文件哈希。修改任何版本或脚本时，必须重新验证完整输出。请勿只替换版本号或跳过校验。测试使用合成数据。[MIT](LICENSE) 仅覆盖本仓库原创代码，不授予第三方软件的分发权。
+
+## 发布新版本
+
+维护者在确认通过测试的提交上创建并推送正式版本标签，例如以下命令中的 `v1.2.3`。版本号属于补丁工具，与 ZCode 的版本号独立。
+
+```bash
+git tag -a v1.2.3 -m "ZCode Session Speedup v1.2.3"
+git push origin refs/tags/v1.2.3
+```
+
+[Release 工作流](https://github.com/simpleqt/zcode-session-speedup/actions/workflows/release.yml) 会在 Windows 和 Linux 上重新测试、打包、解压并检查安装入口。两端都通过后，GitHub 才会发布这两个包和 SHA-256 清单。普通分支推送和预发布标签不会创建 Release。
