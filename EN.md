@@ -8,6 +8,14 @@ An unofficial experiment for Windows 4.2.1.11467 and Linux x64 4.2.1. The tools 
 
 The renderer mounts each child session or directory on its first visible selection. It keeps bounded, detached remote snapshots for up to ten minutes and uses the existing resume protocol when the server accepts the retained version. A renderer can keep up to 48 snapshots and 40,000 rows in total. The optional Linux override increases idle retention to 120 minutes and tries to reduce 49 or more resident sessions to 24. More retention can increase memory usage.
 
+## Remote subagent models
+
+Use the Windows tools from `main` for this fix. The v1.0.0 archives predate it. The optional Linux retention patch is independent.
+
+Connect to the Linux host, open Settings → Subagents and choose its user or workspace scope. Change the model for a built-in or plugin agent, or select a model when creating or editing a custom agent. Save and reopen the scope to verify. Remote user settings read the selected device's catalog. Reconnect if it is offline. Agent files and credentials are not copied between devices.
+
+To upgrade from v1.0.0, back up your data, quit the desktop app and run `python desktop.py install $archive` with the new tools. This requires the original backup created by the first install. Use the new restore command to return to the unmodified desktop app.
+
 ## Install from a release
 
 Download the Windows ZIP or Linux x64 tar.gz and `SHA256SUMS` from [Releases](https://github.com/simpleqt/zcode-session-speedup/releases). Compare the checksum using `Get-FileHash .\zcode-session-speedup-windows.zip` or `sha256sum zcode-session-speedup-linux-x64.tar.gz`. Extract the package and open a terminal in the extracted directory. These kits contain patch scripts only. Follow the prerequisites and backup steps below. For the install step you can use `.\install.cmd $archive` on Windows or `./install.sh --unit "$unit" --source "$src"` on Linux. Use the Python commands below for rollback.
