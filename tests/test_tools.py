@@ -42,7 +42,7 @@ class Tests(unittest.TestCase):
             patch.object(desktop, "idle"),
             patch.object(Path, "home", return_value=self.root),
             patch.object(desktop, "WINDOWS", patches.digest(app)),
-            patch.object(desktop, "PATCHED", patches.digest(other)),
+            patch.object(desktop, "V1_ARCHIVE", patches.digest(other)),
             patch.object(desktop, "build", lambda src, out: out.write_bytes(b"new")),
         ):
             desktop.change(app, False)
