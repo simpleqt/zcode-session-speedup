@@ -1,10 +1,18 @@
 # ZCode Session Speedup
 
+[![CI](https://github.com/simpleqt/zcode-session-speedup/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/simpleqt/zcode-session-speedup/actions/workflows/tests.yml)
+
 [中文说明](README.md)
 
 An unofficial experiment for Windows 4.2.1.11467 and Linux x64 4.2.1. The tools accept exact file hashes only. Supply your own permitted installation. No application archives, credentials or session data are distributed.
 
 The renderer mounts each child session or directory on its first visible selection. It keeps bounded, detached remote snapshots for up to ten minutes and uses the existing resume protocol when the server accepts the retained version. A renderer can keep up to 48 snapshots and 40,000 rows in total. The optional Linux override increases idle retention to 120 minutes and tries to reduce 49 or more resident sessions to 24. More retention can increase memory usage.
+
+## Install from a release
+
+Download the Windows ZIP or Linux x64 tar.gz and `SHA256SUMS` from [Releases](https://github.com/simpleqt/zcode-session-speedup/releases). Compare the checksum using `Get-FileHash .\zcode-session-speedup-windows.zip` or `sha256sum zcode-session-speedup-linux-x64.tar.gz`. Extract the package and open a terminal in the extracted directory. These kits contain patch scripts only. Follow the prerequisites and backup steps below. For the install step you can use `.\install.cmd $archive` on Windows or `./install.sh --unit "$unit" --source "$src"` on Linux. Use the Python commands below for rollback.
+
+Maintainers can push a version tag such as `v1.2.3` to run both test suites and publish the two tested archives with their checksums. Branch pushes do not create releases.
 
 ## Try it
 

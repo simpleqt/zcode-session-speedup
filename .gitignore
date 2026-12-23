@@ -7,3 +7,5 @@ __pycache__/
 *.jsonl
 *.zip
 .env*
+
+dist/
